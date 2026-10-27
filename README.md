@@ -135,34 +135,4 @@ When running the notebook, record at least:
 
 Outputs stored in the notebook may come from an earlier run. Rerun the cells to generate results from the current environment and data.
 
-## 8. Troubleshooting
-
-### `FileNotFoundError` for `Base.csv`
-
-The path `../data/Base.csv` depends on the kernel's current working directory. Confirm that the file is at `baf-fraud-detection/data/Base.csv` and run the notebook with `baf-fraud-detection/notebook` as the working directory, or update the path in the loading cell.
-
-### `ModuleNotFoundError: No module named 'sklearn'`
-
-Install scikit-learn in the selected kernel:
-
-```powershell
-python -m pip install "scikit-learn>=1.2"
-```
-
-### `ModuleNotFoundError: No module named 'matplotlib'`
-
-Install Matplotlib in the same environment:
-
-```powershell
-python -m pip install matplotlib
-```
-
-If an installation restarts the kernel, rerun the notebook cells from the beginning.
-
-### Logistic Regression Convergence Warning
-
-The first logistic regression may reach its iteration limit. The notebook includes a later experiment using standardized features. Review warnings and metrics before interpreting the results.
-
-### pandas Warning About Text Columns
-
-Depending on the pandas version, selecting `object` columns may produce a warning related to the `str` dtype. The chronological preprocessing section explicitly includes `str` in its selection. This warning alone does not mean model training failed.
+## 8. 
