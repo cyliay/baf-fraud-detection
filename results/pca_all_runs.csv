@@ -1,12 +1,12 @@
 model,experiment,run,train rows,test rows,test fraud share,PR-AUC,PR-AUC / random,recall @ 5% FPR,fraud caught,fraud missed,honest flagged
-PCA,Paper setup,"train 0-5, test 6-7",794989,205011,0.014,0.0169,1.2,0.0855,246,2632,10104
-PCA,Text columns,"run 2: drop payment_type, source",794989,205011,0.014,0.0168,1.2,0.0855,246,2632,10083
-PCA,Text columns,"run 3: drop payment_type, source, employment_status",794989,205011,0.014,0.017,1.2,0.0851,245,2633,10100
-PCA,Text columns,run 4: no text columns,794989,205011,0.014,0.0171,1.2,0.0862,248,2630,10047
-PCA,Rolling test,"train 0-2, test 3",397039,150936,0.0092,0.0114,1.2,0.079,110,1282,7474
-PCA,Rolling test,"train 0-3, test 4",547975,127691,0.0114,0.0133,1.2,0.0799,116,1336,6306
-PCA,Rolling test,"train 0-4, test 5",675666,119323,0.0118,0.0149,1.3,0.1028,145,1266,5871
-PCA,Rolling test,"train 0-5, test 6",794989,108168,0.0134,0.0163,1.2,0.0945,137,1313,5312
-PCA,Rolling test,"train 0-6, test 7",903157,96843,0.0147,0.0178,1.2,0.0819,117,1311,4754
-PCA,Recent vs all,"train 3-5, test 6-7",397950,205011,0.014,0.0181,1.3,0.1077,310,2568,10103
-PCA,Random split,random 80/20,800000,200000,0.011,0.0142,1.3,0.0875,193,2013,9808
+PCA,Paper setup,"train 0-5, test 6-7",794989,205011,0.014,0.0147,1.0,0.0448,129,2749,10073
+PCA,Text columns,"run 2: drop payment_type, source",794989,205011,0.014,0.0138,1.0,0.0358,103,2775,10094
+PCA,Text columns,"run 3: drop payment_type, source, employment_status",794989,205011,0.014,0.0138,1.0,0.0434,125,2753,10047
+PCA,Text columns,run 4: no text columns,794989,205011,0.014,0.0172,1.2,0.0827,238,2640,10064
+PCA,Rolling test,"train 0-2, test 3",397039,150936,0.0092,0.0098,1.1,0.0524,73,1319,7445
+PCA,Rolling test,"train 0-3, test 4",547975,127691,0.0114,0.0119,1.0,0.053,77,1375,6285
+PCA,Rolling test,"train 0-4, test 5",675666,119323,0.0118,0.0126,1.1,0.0489,69,1342,5828
+PCA,Rolling test,"train 0-5, test 6",794989,108168,0.0134,0.0137,1.0,0.0352,51,1399,5307
+PCA,Rolling test,"train 0-6, test 7",903157,96843,0.0147,0.0158,1.1,0.056,80,1348,4756
+PCA,Recent vs all,"train 3-5, test 6-7",397950,205011,0.014,0.0137,1.0,0.0417,120,2758,10070
+PCA,Random split,random 80/20,800000,200000,0.011,0.0111,1.0,0.0426,94,2112,9870
