@@ -54,7 +54,7 @@ We use the `Base.csv` file from the [BAF dataset suite on Kaggle](https://www.ka
 ```mermaid
 graph TD
     A[BAF Dataset] --> B[Data Cleaning]
-    B --> C[Train / Test Split]
+    B --> C[Train and Test Split]
     C --> D[Preprocessing]
     D --> E[Supervised Learning]
     D --> F[Unsupervised Learning]
