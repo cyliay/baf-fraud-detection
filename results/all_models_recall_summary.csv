@@ -1,12 +1,12 @@
-experiment,run,Logistic regression,Random forest,PCA
-Paper setup,"train 0-5, test 6-7",0.5069,0.5139,0.0855
-Text columns,"run 2: drop payment_type, source",0.5066,0.5149,0.0855
-Text columns,"run 3: drop payment_type, source, employment_status",0.5038,0.5104,0.0851
-Text columns,run 4: no text columns,0.4208,0.4493,0.0862
-Rolling test,"train 0-2, test 3",0.5409,0.5374,0.079
-Rolling test,"train 0-3, test 4",0.531,0.52,0.0799
-Rolling test,"train 0-4, test 5",0.5103,0.5082,0.1028
-Rolling test,"train 0-5, test 6",0.5062,0.4966,0.0945
-Rolling test,"train 0-6, test 7",0.5294,0.5294,0.0819
-Recent vs all,"train 3-5, test 6-7",0.5184,0.5129,0.1077
-Random split,random 80/20,0.5181,0.5245,0.0875
+experiment,run,Logistic regression,Random forest,PCA,GMM
+Paper setup,"train 0-5, test 6-7",0.5069,0.5139,0.0448,0.0754
+Text columns,"run 2: drop payment_type, source",0.5066,0.5149,0.0358,0.0747
+Text columns,"run 3: drop payment_type, source, employment_status",0.5038,0.5104,0.0434,0.1049
+Text columns,run 4: no text columns,0.4208,0.4493,0.0827,0.0664
+Rolling test,"train 0-2, test 3",0.5409,0.5374,0.0524,0.046
+Rolling test,"train 0-3, test 4",0.531,0.52,0.053,0.0696
+Rolling test,"train 0-4, test 5",0.5103,0.5082,0.0489,0.0723
+Rolling test,"train 0-5, test 6",0.5062,0.4966,0.0352,0.0731
+Rolling test,"train 0-6, test 7",0.5294,0.5294,0.056,0.0511
+Recent vs all,"train 3-5, test 6-7",0.5184,0.5129,0.0417,0.0542
+Random split,random 80/20,0.5181,0.5245,0.0426,0.0666
