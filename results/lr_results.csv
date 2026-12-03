@@ -1,0 +1,4 @@
+,PR-AUC,Recall @ 5% FPR
+Random guess,0.0135,0.0469
+Logistic regression (default),0.1643,0.5069
+Logistic regression (tuned),0.1643,0.5069
