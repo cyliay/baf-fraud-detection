@@ -48,6 +48,33 @@ The GMM notebook will be added once it's finished. The comparison notebook picks
 | Recent vs all | train months 3–5 only | check whether older months still help |
 | Random split | random 80/20 | contrast only, to show how ignoring time affects the scores |
 
+## Machine Learning Pipeline
+
+```mermaid
+graph TD
+    A[BAF Dataset] --> B[Data Cleaning]
+    B --> C[Train / Test Split]
+    C --> D[Preprocessing]
+    D --> E[Supervised Learning]
+    D --> F[Unsupervised Learning]
+    E --> G[Logistic Regression]
+    E --> H[Random Forest]
+    F --> I[PCA]
+    F --> J[GMM]
+    G --> K[Model Evaluation]
+    H --> K
+    I --> K
+    J --> K
+    K --> L[Results Comparison]
+
+    style A fill:#334155,color:#fff
+    style E fill:#2563eb,color:#fff
+    style F fill:#d97706,color:#fff
+    style L fill:#059669,color:#fff
+```
+
+
+
 ## How to Run
 
 We used Python 3.10+ with these packages:
