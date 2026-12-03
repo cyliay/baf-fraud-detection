@@ -1,0 +1,12 @@
+model,experiment,run,train rows,test rows,test fraud share,PR-AUC,PR-AUC / random,recall @ 5% FPR,fraud caught,fraud missed,honest flagged
+Random forest,Paper setup,"train 0-5, test 6-7",794989,205011,0.014,0.1676,11.9,0.5139,1479,1399,10090
+Random forest,Text columns,"run 2: drop payment_type, source",794989,205011,0.014,0.1651,11.8,0.5149,1482,1396,10081
+Random forest,Text columns,"run 3: drop payment_type, source, employment_status",794989,205011,0.014,0.1648,11.7,0.5104,1469,1409,10081
+Random forest,Text columns,run 4: no text columns,794989,205011,0.014,0.1363,9.7,0.4493,1293,1585,10088
+Random forest,Rolling test,"train 0-2, test 3",397039,150936,0.0092,0.1313,14.2,0.5374,748,644,7470
+Random forest,Rolling test,"train 0-3, test 4",547975,127691,0.0114,0.1463,12.9,0.52,755,697,6306
+Random forest,Rolling test,"train 0-4, test 5",675666,119323,0.0118,0.1501,12.7,0.5082,717,694,5865
+Random forest,Rolling test,"train 0-5, test 6",794989,108168,0.0134,0.1594,11.9,0.4966,720,730,5335
+Random forest,Rolling test,"train 0-6, test 7",903157,96843,0.0147,0.1801,12.2,0.5294,756,672,4742
+Random forest,Recent vs all,"train 3-5, test 6-7",397950,205011,0.014,0.1627,11.6,0.5129,1476,1402,10105
+Random forest,Random split,random 80/20,800000,200000,0.011,0.1457,13.2,0.5245,1157,1049,9843
