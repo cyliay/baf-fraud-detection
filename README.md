@@ -1,138 +1,67 @@
 # BAF Fraud Analysis and Detection
 
-This folder contains the BAF dataset exploration notebook and its logistic-regression classification experiments.
+In this project, we look at bank account opening fraud using the BAF (Bank Account Fraud) dataset. Our goal is to predict whether an application is fraudulent (`fraud_bool = 1`) or legitimate (`fraud_bool = 0`) using supervised and unsupervised machine learning methods.
 
-## 1. Folder Structure
+## Folder Structure
 
 ```text
 baf-fraud-detection/
-├── data/
-│   └── Base.csv
-└── notebook/
-    ├── 01_dataset_exploration.ipynb
-    └── README.md
+├── data/        # Base.csv (not uploaded, see Data section)
+├── notebook/    # our Jupyter notebooks
+├── reports/     # proposal and final reports and presentations
+├── results/     # CSV files with our model results
+└── README.md
 ```
 
-Keep `Base.csv` in `data/`. The notebook loads it using the relative path `../data/Base.csv`.
+## Data
 
-## 2. Objective
+`Base.csv` has around one million rows and 32 columns, which is too big for GitHub, so it isn't in this repo. It can be downloaded from the BAF dataset suite on Kaggle. Put it in the `data/` folder, since the notebooks read it from `../data/Base.csv`.
 
-The notebook explores a bank-application dataset and trains models to predict `fraud_bool`:
+Fraud cases make up only a small share of the applications. Because of this, accuracy alone doesn't tell us much, and we mainly compare models on:
 
-- `0`: legitimate application;
-- `1`: fraudulent application.
+- **PR-AUC** (average precision)
+- **Recall**, i.e. how much of the fraud gets caught
+- **False-positive rate (FPR)**, i.e. how many legitimate applications get flagged
 
-Fraud is rare in this dataset, so the notebook focuses on metrics such as average precision (PR-AUC), recall, and false-positive rate (FPR). It uses `month` for chronological data splits to reduce information leakage between training and validation.
+## Notebooks
 
-## 3. Prerequisites
+| Notebook | What it covers |
+|---|---|
+| `01_dataset_exploration.ipynb` | First look at the data: column types, categorical vs. numerical features, and the class imbalance in `fraud_bool` |
+| `BAF Data prep and Logistic Regression.ipynb` | Data cleaning, preprocessing pipeline, and logistic regression models with threshold tuning |
+| Model comparison notebook | Side-by-side comparison of all the models we trained |
 
-- Python 3.10 or later;
-- Jupyter Notebook or JupyterLab, or Visual Studio Code with the Python and Jupyter extensions;
-- the file `data/Base.csv`.
+## Our Approach
 
-The notebook uses `pandas`, `numpy`, `matplotlib`, and `scikit-learn`. It uses `OneHotEncoder(sparse_output=False)`, which is available in scikit-learn 1.2 and later.
+**Splitting by month.** The data was split by `month` so that models are always trained on earlier months and tested on later ones, which is closer to how fraud detection works in practice.
 
-## 4. Installation on Windows
+| Set | Months |
+|---|---|
+| Training | 0–3 |
+| Validation | 4–5 |
+| Test | 6–7 |
 
-Open PowerShell in the `baf-fraud-detection` folder, then create and activate a virtual environment:
+**Preprocessing.** Some columns use `-1` to mean a missing value. These were treated as missing and filled with the median from the training data. Categorical columns were one-hot encoded and numerical columns were standardized. Everything was fitted on the training data only, so no information leaks from the validation or test sets.
 
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install pandas numpy matplotlib "scikit-learn>=1.2" jupyter ipykernel
+**Logistic regression.** We started with a basic logistic regression, then tried standardized features and `class_weight="balanced"` to give more weight to fraud cases. The regularization value `C` was tuned on validation PR-AUC, and the decision threshold was picked to get the highest recall while keeping FPR at or below 5%.
+
+**Other models.** Further supervised and unsupervised models are compared in the model comparison notebook.
+
+## How to Run
+
+We used Python 3.10+ with these packages:
+
+```bash
+pip install pandas numpy matplotlib "scikit-learn>=1.2" jupyter
 ```
 
-If PowerShell prevents environment activation, select `.venv` directly as the Python interpreter and Jupyter kernel in Visual Studio Code. Install packages into the same environment used by the selected kernel.
+Open the notebooks from the `notebook/` folder and run the cells from top to bottom. If `Base.csv` isn't found, make sure the notebook is running from inside the `notebook/` folder.
 
-## 5. Open and Run the Notebook
+## Results
 
-1. Open the `baf-fraud-detection` folder in Visual Studio Code.
-2. Open `notebook/01_dataset_exploration.ipynb`.
-3. Use the kernel selector in the upper-right corner to choose the Python environment where you installed the dependencies.
-4. Confirm that `data/Base.csv` is present.
-5. Run the cells in order, from top to bottom. The first cell reads `../data/Base.csv` relative to the kernel's working directory. If the file is not found, set the working directory to `baf-fraud-detection/notebook`, then rerun the notebook.
-6. After restarting the kernel, rerun all cells from the beginning. DataFrames, encoders, and models exist only in memory.
+To be added once the final models are done. Result tables are saved as CSV files in `results/`.
 
-To launch Jupyter from PowerShell with the expected working directory:
+## Contributors
 
-```powershell
-Set-Location .\notebook
-jupyter lab 01_dataset_exploration.ipynb
-```
-
-## 6. Notebook Walkthrough
-
-### Step 1 — Load and Inspect the Data
-
-The notebook reads the CSV into `df`, prints its dimensions, displays a preview, and shows column types with `df.info()`. The dataset inspected contains about one million rows and 32 columns, including the target `fraud_bool`.
-
-### Step 2 — Identify Variables
-
-The columns are inspected to distinguish categorical, binary, and numerical variables. `fraud_bool` is the target and should not be treated as an input feature for the model.
-
-### Step 3 — Examine Class Imbalance
-
-The notebook calculates counts and proportions for both values of `fraud_bool`, then plots the distribution. A large difference between the classes is expected, so accuracy alone would not adequately evaluate the detector.
-
-### Step 4 — Create a Basic Chronological Split
-
-The first experiment creates `train_df` from months `0` through `5` and `test_df` from month `6` onward. This split is used for the initial preprocessing and baseline model.
-
-### Step 5 — Handle Missing-Value Codes
-
-Some columns use `-1` to represent a missing value. The notebook identifies these columns, calculates medians on the training data, and replaces `-1` in both the training and test data with those medians. Negative values in `intended_balcon_amount` are also replaced with a median calculated from non-negative training values.
-
-Calculating these statistics on the training data only avoids using test data during preprocessing.
-
-### Step 6 — Encode Categories and Train a Baseline Model
-
-`OneHotEncoder` learns categories from `train_df` only. The `handle_unknown="ignore"` option allows the test data to contain categories not seen during training. The encoded columns are then combined with the numerical columns.
-
-The notebook separates features (`X_train`, `X_test`) from the target (`y_train`, `y_test`), trains an initial logistic regression model, then standardizes the features and trains another version. Standardization helps the optimizer converge when features have different scales.
-
-### Step 7 — Inspect Predictions and Thresholds
-
-The model produces fraud probabilities. The notebook compares multiple thresholds and calculates metrics including recall, precision, and false-positive rate. It also displays plots and a confusion matrix. Choose a decision threshold based on the trade-off between detected fraud and false alarms, rather than overall accuracy alone.
-
-A variation uses `class_weight="balanced"` to give the fraud class more weight during training.
-
-### Step 8 — Prepare a Chronological Validation Split for Tuning
-
-The second experiment starts again from the raw data so preprocessing can be kept in a single pipeline:
-
-- training: months `0` through `3`;
-- validation: months `4` and `5`;
-- prepared final test set: months `6` and `7`.
-
-This split respects temporal order. The `fraud_bool` and `month` columns are excluded from the features used to train the classifier.
-
-### Step 9 — Build the Preprocessing Pipeline
-
-The pipeline converts missing-value codes to `NaN`, then applies these transformations:
-
-- numerical features: median imputation and standardization;
-- categorical features: most-frequent-value imputation and one-hot encoding;
-- new categories: ignored by the encoder instead of raising an error.
-
-The pipeline is fitted on the training data and reused on the validation data.
-
-### Step 10 — Tune and Evaluate Logistic Regression
-
-The notebook compares regularization values `C = [0.01, 0.1, 1, 10, 100]` using validation PR-AUC. The final cell trains a configuration with `C=0.01`, calculates the ROC curve, and selects the threshold that maximizes recall while keeping FPR at or below 5%.
-
-The month `6` and `7` test set is prepared in `X_tune_test` and `y_tune_test`, but the current final section does not yet calculate final metrics on this test set. To estimate final performance, train the selected configuration using the permitted training data, then evaluate it once on the test set. Do not use the test set to choose hyperparameters or the threshold.
-
-## 7. Results to Record
-
-When running the notebook, record at least:
-
-- the sizes of the training, validation, and test partitions;
-- the fraud rate in each partition;
-- validation PR-AUC for each value of `C`;
-- recall when FPR is at or below 5%;
-- the selected threshold and its corresponding confusion matrix.
-
-Outputs stored in the notebook may come from an earlier run. Rerun the cells to generate results from the current environment and data.
-
-## 8. 
+- Abirami Sivakumar ([@abiramikrs](https://github.com/abiramikrs))
+- Cylia ([@cyliay](https://github.com/cyliay))
