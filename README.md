@@ -81,4 +81,4 @@ Main findings so far:
 - **Older months don't help.** Training on months 3–5 only works as well as using months 0–5.
 - **A random split slightly overstates the scores** (about 1 point higher recall), so the time split is the fairer test.
 
-GMM results will be added when that notebook is done. Full results for every run are in `results/`, and the charts for each model (precision-recall curves, top attributes, PCA error histogram) are in `results/figures/`.
+Full results for every run are in `results/`, and the charts for each model (precision-recall curves, top attributes, PCA error histogram) are in `results/figures/`.
