@@ -69,9 +69,9 @@ Paper setup (train months 0–5, test months 6–7, 2,878 fraud cases in the tes
 | PCA | unsupervised | 8.6% | 246 | 0.017 | 1.2 |
 | Random guessing | – | about 5% | – | 0.014 | 1.0 |
 
-![Recall at 5% FPR, paper setup](results/figures/comparison_recall_paper_setup.png)
+![Recall at 5% FPR, paper setup](results/figures/compare_paper_setup_recall.png)
 
-![Recall and PR-AUC by test month](results/figures/comparison_rolling_test.png)
+![Recall and PR-AUC by test month](results/figures/compare_rolling_test.png)
 
 Main findings so far:
 - **Supervised models do far better.** PCA is only a little better than random guessing, and this gap holds in all 11 runs. Most fraud in this data looks like a normal application, so a method that only looks for unusual applications misses it.
