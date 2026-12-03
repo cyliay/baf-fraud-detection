@@ -86,6 +86,4 @@ Main findings:
 - **Older months don't help.** Training on months 3–5 only works as well as using months 0–5.
 - **A random split slightly overstates the scores** (about 1 point higher recall for the supervised models), so the time split is the fairer test.
 
-GMM results can vary a little between computers, even with the same random seed: the paper setup gave 7.5% recall on one machine and 5.8% on another. Either way it stays close to random guessing.
-
 Full results for every run are in `results/`, and the charts for each model (precision-recall curves, top attributes, PCA and GMM score histograms, rolling test) are in `results/figures/`. The final report and presentation are in `reports/`.
